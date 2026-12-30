@@ -66,11 +66,13 @@ class AuthenticationTest extends TestCase
         $member = User::factory()->create(['is_admin' => false]);
         $admin = User::factory()->create(['is_admin' => true]);
 
+        $this->actingAs($member)->get('/admin')->assertForbidden();
         $this->actingAs($member)->get('/admin/users')->assertForbidden();
         $this->actingAs($member)->get('/admin/settings')->assertForbidden();
         $this->actingAs($member)->get('/admin/login-logs')->assertForbidden();
         $this->actingAs($member)->get('/admin/about')->assertForbidden();
 
+        $this->actingAs($admin)->get('/admin')->assertRedirect('/admin/users');
         $this->actingAs($admin)->get('/admin/users')->assertOk();
         $this->actingAs($admin)->get('/admin/settings')->assertOk();
         $this->actingAs($admin)->get('/admin/login-logs')->assertOk();

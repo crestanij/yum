@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Badge from '@/components/ui/Badge.vue';
 import Card from '@/components/ui/Card.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head } from '@inertiajs/vue3';
 
@@ -30,8 +31,9 @@ function formatDate(iso: string): string {
 </script>
 
 <template>
-    <Head title="Login Logs" />
-    <AppLayout title="Login Logs">
+    <Head title="Admin · Login Logs" />
+    <AppLayout title="Admin">
+        <AdminLayout>
         <div class="space-y-6">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight">Login Audit Logs</h1>
@@ -77,5 +79,6 @@ function formatDate(iso: string): string {
                 </div>
             </Card>
         </div>
+        </AdminLayout>
     </AppLayout>
 </template>

@@ -5,6 +5,7 @@ import Card from '@/components/ui/Card.vue';
 import Dialog from '@/components/ui/Dialog.vue';
 import Input from '@/components/ui/Input.vue';
 import Label from '@/components/ui/Label.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { SharedPageProps } from '@/types';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
@@ -73,8 +74,9 @@ function removeUser(user: AdminUserRow) {
 </script>
 
 <template>
-    <Head title="Family & Users" />
-    <AppLayout title="Family & Users">
+    <Head title="Admin · Users" />
+    <AppLayout title="Admin">
+        <AdminLayout>
         <div class="space-y-6">
             <div>
                 <h1 class="text-2xl font-bold tracking-tight">Family & Users</h1>
@@ -186,5 +188,6 @@ function removeUser(user: AdminUserRow) {
                 </div>
             </form>
         </Dialog>
+        </AdminLayout>
     </AppLayout>
 </template>

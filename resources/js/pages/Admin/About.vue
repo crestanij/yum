@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Badge from '@/components/ui/Badge.vue';
 import Card from '@/components/ui/Card.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { AiStatus } from '@/types';
 import { Head } from '@inertiajs/vue3';
@@ -30,9 +31,10 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="About Yum" />
-    <AppLayout title="About">
-        <div class="mx-auto max-w-3xl space-y-6">
+    <Head title="Admin · About" />
+    <AppLayout title="Admin">
+        <AdminLayout>
+        <div class="space-y-6">
             <div class="flex items-center gap-4">
                 <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-600 text-white shadow-xs">
                     <ChefHat class="h-6 w-6" />
@@ -81,5 +83,6 @@ defineProps<{
                 </div>
             </Card>
         </div>
+        </AdminLayout>
     </AppLayout>
 </template>

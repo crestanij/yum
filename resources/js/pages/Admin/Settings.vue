@@ -4,6 +4,7 @@ import Button from '@/components/ui/Button.vue';
 import Card from '@/components/ui/Card.vue';
 import Input from '@/components/ui/Input.vue';
 import Label from '@/components/ui/Label.vue';
+import AdminLayout from '@/layouts/admin/Layout.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import type { AiStatus } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
@@ -55,9 +56,10 @@ function submit() {
 </script>
 
 <template>
-    <Head title="AI Vision Settings" />
-    <AppLayout title="AI Vision Settings">
-        <div class="mx-auto max-w-3xl space-y-6">
+    <Head title="Admin · AI Vision" />
+    <AppLayout title="Admin">
+        <AdminLayout>
+        <div class="space-y-6">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
                     <h1 class="text-2xl font-bold tracking-tight">Photo-to-Recipe AI Vision</h1>
@@ -178,5 +180,6 @@ function submit() {
                 </div>
             </form>
         </div>
+        </AdminLayout>
     </AppLayout>
 </template>

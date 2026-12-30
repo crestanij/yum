@@ -7,27 +7,21 @@ import {
     Camera,
     ChefHat,
     FolderKanban,
-    Info,
     LogOut,
     Menu,
     Moon,
     PanelLeftClose,
     PanelLeftOpen,
     PlusCircle,
-    ScrollText,
     Settings,
-    Sparkles,
+    ShieldCheck,
     Sun,
     User,
-    Users,
     UsersRound,
     X,
 } from '@lucide/vue';
 import * as rootRoutes from '@routes';
 import * as adminRoutes from '@routes/admin';
-import * as adminLoginLogRoutes from '@routes/admin/login-logs';
-import * as adminSettingRoutes from '@routes/admin/settings';
-import * as adminUserRoutes from '@routes/admin/users';
 import * as categoryRoutes from '@routes/categories';
 import * as importRoutes from '@routes/import';
 import * as profileRoutes from '@routes/profile';
@@ -181,60 +175,21 @@ function handleLogout() {
 
                 <template v-if="user?.is_admin">
                     <div v-if="!collapsed" class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                        Admin
+                        Administration
                     </div>
                     <div v-else class="my-3 border-t border-sidebar-border" />
 
                     <Link
-                        :href="adminUserRoutes.index.url()"
+                        :href="adminRoutes.index.url()"
                         :class="[
                             'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                            isActive('/admin/users')
+                            isActive('/admin')
                                 ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                                 : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
                         ]"
                     >
-                        <Users class="h-4 w-4 shrink-0" />
-                        <span v-if="!collapsed" class="truncate">Family & Users</span>
-                    </Link>
-
-                    <Link
-                        :href="adminSettingRoutes.edit.url()"
-                        :class="[
-                            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                            isActive('/admin/settings')
-                                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                                : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
-                        ]"
-                    >
-                        <Sparkles class="h-4 w-4 shrink-0" />
-                        <span v-if="!collapsed" class="truncate">AI Vision Settings</span>
-                    </Link>
-
-                    <Link
-                        :href="adminLoginLogRoutes.index.url()"
-                        :class="[
-                            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                            isActive('/admin/login-logs')
-                                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                                : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
-                        ]"
-                    >
-                        <ScrollText class="h-4 w-4 shrink-0" />
-                        <span v-if="!collapsed" class="truncate">Login Logs</span>
-                    </Link>
-
-                    <Link
-                        :href="adminRoutes.about.url()"
-                        :class="[
-                            'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                            isActive('/admin/about')
-                                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                                : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
-                        ]"
-                    >
-                        <Info class="h-4 w-4 shrink-0" />
-                        <span v-if="!collapsed" class="truncate">About Yum</span>
+                        <ShieldCheck class="h-4 w-4 shrink-0" />
+                        <span v-if="!collapsed" class="truncate">Admin</span>
                     </Link>
                 </template>
             </nav>
@@ -436,39 +391,15 @@ function handleLogout() {
 
                     <template v-if="user?.is_admin">
                         <div class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                            Admin
+                            Administration
                         </div>
                         <Link
-                            :href="adminUserRoutes.index.url()"
+                            :href="adminRoutes.index.url()"
                             class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent"
                             @click="closeMobileMenu"
                         >
-                            <Users class="h-4 w-4" />
-                            Family & Users
-                        </Link>
-                        <Link
-                            :href="adminSettingRoutes.edit.url()"
-                            class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent"
-                            @click="closeMobileMenu"
-                        >
-                            <Sparkles class="h-4 w-4" />
-                            AI Vision Settings
-                        </Link>
-                        <Link
-                            :href="adminLoginLogRoutes.index.url()"
-                            class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent"
-                            @click="closeMobileMenu"
-                        >
-                            <ScrollText class="h-4 w-4" />
-                            Login Logs
-                        </Link>
-                        <Link
-                            :href="adminRoutes.about.url()"
-                            class="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-accent"
-                            @click="closeMobileMenu"
-                        >
-                            <Info class="h-4 w-4" />
-                            About Yum
+                            <ShieldCheck class="h-4 w-4" />
+                            Admin
                         </Link>
                     </template>
                 </div>
