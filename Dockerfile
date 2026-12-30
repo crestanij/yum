@@ -37,7 +37,7 @@ RUN apk add --no-cache \
     libwebp-dev \
     freetype-dev \
     && docker-php-ext-configure gd --with-jpeg --with-webp --with-freetype \
-    && docker-php-ext-install -j$(nproc) pdo_sqlite intl mbstring zip opcache pcntl gd exif \
+    && docker-php-ext-install -j$(nproc) pdo_sqlite intl mbstring zip pcntl gd exif \
     && rm -rf /var/cache/apk/*
 
 COPY --from=composer_deps /app/vendor ./vendor
