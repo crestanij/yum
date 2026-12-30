@@ -12,33 +12,47 @@ sudo usermod -aG docker "$USER"
 
 ## 2. Docker Compose Setup
 
-Create a deployment directory with `compose.yaml` and `.env`:
+Create a deployment directory with `compose.yaml` and `.env` (no git clone required):
 
 ```bash
-cp .env.example .env
-```
+mkdir -p ~/yum && cd ~/yum
 
-Set a strong `APP_KEY` in `.env` (for example `base64:...` from `openssl rand -base64 32`), plus any optional settings:
+cat <<'EOF' > compose.yaml
+services:
+  app:
+    image: ghcr.io/crestanij/yum:main
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - app_data:/data
+      - app_storage:/var/www/html/storage/app
+    restart: unless-stopped
 
-```dotenv
-APP_NAME=Yum
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://yum.example.com
+volumes:
+  app_data:
+  app_storage:
+EOF
+
+APP_KEY="base64:$(openssl rand -base64 32)"
+cat <<EOF > .env
+APP_KEY=${APP_KEY}
+APP_URL=http://localhost:8080
+APP_TIMEZONE=UTC
 PORT=8080
-SESSION_SECURE_COOKIE=true
-
+SESSION_LIFETIME=43200
+# Set true behind HTTPS/Cloudflare; leave blank for plain HTTP LAN access
+# SESSION_SECURE_COOKIE=true
 # Optional: configure AI Vision here or later in Admin -> AI Vision Settings
-RECIPE_AI_PROVIDER=gemini
-GEMINI_API_KEY=your-key-here
-```
+# RECIPE_AI_PROVIDER=gemini
+# GEMINI_API_KEY=your-key-here
+EOF
 
-Start Yum:
-
-```bash
-docker compose pull
 docker compose up -d
 ```
+
+If the GHCR package is private, authenticate Docker once first (`echo "$GITHUB_PAT" | docker login ghcr.io -u crestanij --password-stdin`).
 
 Verify the healthcheck:
 

@@ -21,6 +21,71 @@
 - **Clients**: Responsive Desktop sidebar + Android mobile bottom nav + installable Android PWA
 - **Packaging & CI**: Single multi-stage, multi-arch (`linux/amd64`, `linux/arm64`) Docker image (default `PORT=8080`), GitHub Actions CI + GHCR publish
 
+## Quick Start with Docker
+
+If Docker is already installed on your server (no need to clone this repository):
+
+```bash
+mkdir -p ~/yum && cd ~/yum
+
+cat <<'EOF' > compose.yaml
+services:
+  app:
+    image: ghcr.io/crestanij/yum:main
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - app_data:/data
+      - app_storage:/var/www/html/storage/app
+    restart: unless-stopped
+
+volumes:
+  app_data:
+  app_storage:
+EOF
+
+APP_KEY="base64:$(openssl rand -base64 32)"
+cat <<EOF > .env
+APP_KEY=${APP_KEY}
+APP_URL=http://localhost:8080
+APP_TIMEZONE=UTC
+PORT=8080
+SESSION_LIFETIME=43200
+# Optional: configure AI Vision here or in Admin -> AI Vision Settings
+# RECIPE_AI_PROVIDER=gemini
+# GEMINI_API_KEY=
+EOF
+
+docker compose up -d
+```
+
+> **Private GHCR image note**: If the `ghcr.io/crestanij/yum` package is private, sign in once on your server with a GitHub Personal Access Token (`read:packages`) before running `docker compose up -d`:
+> ```bash
+> echo "$GITHUB_PAT" | docker login ghcr.io -u crestanij --password-stdin
+> ```
+
+Verify the container is healthy:
+
+```bash
+curl -fsS http://127.0.0.1:8080/up
+```
+
+Then open `http://<your-server>:8080/register` to create the first Admin account (public registration closes automatically once the first account is created).
+
+### Updating Yum
+
+```bash
+cd ~/yum
+docker compose pull
+docker compose up -d
+```
+
+### Custom Port
+
+Change `PORT` (and `APP_URL`) in `.env`, then run `docker compose up -d`. Note that `docker compose ps` still displays unmapped `8080/tcp, 9000/tcp` metadata from the image's `EXPOSE` directive alongside your active port mapping—this is normal Docker metadata.
+
 ## Local Development
 
 ```bash
@@ -44,14 +109,8 @@ npm run build
 php artisan test
 ```
 
-## Docker Quickstart
+## Documentation
 
-```bash
-cp .env.example .env
-# Generate and set APP_KEY (e.g. php -r 'echo "base64:".base64_encode(random_bytes(32))."\n";')
-# Optional: set PORT=8080 (or any custom port) and GEMINI_API_KEY=...
-docker compose up -d
-curl -fsS http://127.0.0.1:8080/up
-```
-
-See [docs/deployment.md](docs/deployment.md) for full self-hosting, custom `PORT`, Ubuntu Docker permissions, SQLite WAL backups, Cloudflare Tunnel/Access, Android PWA installation, and headless user CLI instructions, and [docs/architecture.md](docs/architecture.md) for technical architecture details.
+- [docs/deployment.md](docs/deployment.md) — Ubuntu Docker permissions, custom `PORT`, SQLite WAL backups, Cloudflare Tunnel/Access, Android PWA installation, and headless user CLI commands.
+- [docs/architecture.md](docs/architecture.md) — Request lifecycle, SQLite WAL schema, AI Vision extraction pipeline, and invite-only auth architecture.
+- [AGENTS.md](AGENTS.md) — AI development guidelines and stack invariants.
