@@ -1,10 +1,10 @@
 {
-    "chassis_version":  "1.0.0",
+    "chassis_version":  "1.0.1",
     "repo_slug":  "crestanij/yum",
     "files":  {
                   ".dockerignore":  "8f51fb2f0ac7b34a022999d639d890a01295a6b4b26ef62efaa04c7816f88e19",
-                  ".github/workflows/ci.yml":  "3be4cd8ef1fc98c2b94059298e5ecbfdca367ab84db7102282234402648ab4b9",
-                  "app/Core/ChassisVersion.php":  "63a2ee5bc6369ad01268d1f9acbcd2e6125646ae854fa419d8edf65d6868d1b5",
+                  ".github/workflows/ci.yml":  "9f645dcb1fcc9d9f6dfc2f320202028596b68b6fb8e81594fdb9d1a089982ed4",
+                  "app/Core/ChassisVersion.php":  "def1935697f654433d2dfb1029d537777c3da8005649c262496c895bc752c0b2",
                   "app/Core/Console/Commands/AppBackupCommand.php":  "34b25f07b248c09bbd94b681734683d07a33bfc32c6a665145644219164d929c",
                   "app/Core/Console/Commands/AppDoctorCommand.php":  "66926a7a6e26678184a1d5868f208617d2eb150ec67b2c71d389b3990857cd82",
                   "app/Core/Console/Commands/AppExportJsonCommand.php":  "e8b3182df2f597fe307ecd64a66b49ed8d00ec9518c7b8d3ae6d26d22c49218f",
@@ -37,11 +37,11 @@
                   "bootstrap/app.php":  "d2d5d7881f1d512600169703be814cdc3c746b4d0acd79f1cd1da9c2953a4ad7",
                   "config/inertia.php":  "6211893b0b0c46c7b0ea597ffc52886f431bf555db7abfd8276eab74d37cfe23",
                   "database/migrations/2026_12_31_000099_core_ensure_platform_tables.php":  "8edd19201cc320c2896f1ff759c42d2593d6a88fa57fee581b264fa60cbb63e2",
-                  "docker/entrypoint.sh":  "f607e452182bb5756fa0894208e174f888cd05d5c1aabd50428b8be42117745e",
+                  "docker/entrypoint.sh":  "d424e9ac49affb65df3e68698d7253b41f05d7839c35a17cacf039a5eb9348d9",
                   "docker/nginx.conf.template":  "57e63998169c531f16a87a93fddee6de25dc36f530c2b25aae0c922ae4ce7c9f",
                   "docker/php.ini":  "04a059e16722e2392ed8d4a7f65c6b1d625ca82ce18c7e8327a9a0f0aa44ffaf",
-                  "docker/supervisord.conf":  "b58629145ecb472b6902209de61bd3e17ebf5fead6cbfb478fd8c1bc5fff3e93",
-                  "Dockerfile":  "b60201a6c118a56ff97f63ba84f5cf731b8ec3d14313145038113e18303fe4be",
+                  "docker/supervisord.conf":  "98c80f400f6ef35e6986a3c1ff3af86ec57c09aba3319f4e93b4205c7c6982d4",
+                  "Dockerfile":  "8c363ccb11b850ffc56d4e5d0ffb8014cdb9f09b7728e39f1a36fe3735737727",
                   "docs/backups.md":  "884b6da2fc6d15d9399e717e681263cce40bc81d94c19c69ac4f204b255c6bb9",
                   "public/offline.html":  "5a34c056d1773dfef81f276cc62d6f835c9ef1b9be9eb083ada6fca3a5093c3a",
                   "public/sw.js":  "42c0d3cfa656d5788cfab858c9a9a80d700abe463d60c7f8eafb691494228fdb",
@@ -68,6 +68,6 @@
                   "tests/Feature/Core/BackupAndRestoreTest.php":  "612ab25d96825fc09a05983d1cc27d49a6ba0a7e8c19be32bea85fc30eb5260b",
                   "tests/Feature/Core/ChassisIntegrityTest.php":  "232697cd495895a11d4d2b59feb56f7291e99227e525da4ab87f7b1d6ac43fa7",
                   "tests/Feature/Core/CloudflareAccessTest.php":  "10f3a4cc079dd85fbd78b3c3b9bcff66da81542a4f382a801d2f5bbd78025cb9",
-                  "tests/Feature/Core/HealthcheckAndSqliteTest.php":  "679ab639d60cd8b087880000c8bca7b1acd32127ada4c8af3624e82853e404ce"
+                  "tests/Feature/Core/HealthcheckAndSqliteTest.php":  "0439f3a2e9351a1864304803c131ea2cb77d925754a3b04bc72166abbe5232c4"
               }
 }

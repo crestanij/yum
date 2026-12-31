@@ -18,12 +18,13 @@ chown -R www-data:www-data "$DB_DIR" /var/www/html/storage /var/www/html/bootstr
 MANIFEST_QUEUE="false"
 MANIFEST_SCHEDULER="false"
 if [ -f /var/www/html/config/app_manifest.php ]; then
-    MANIFEST_QUEUE="$(php -r '$m = @require "/var/www/html/config/app_manifest.php"; echo !empty($m["workers"]["queue"]) ? "true" : "false";')"
-    MANIFEST_SCHEDULER="$(php -r '$m = @require "/var/www/html/config/app_manifest.php"; echo !empty($m["workers"]["scheduler"]) ? "true" : "false";')"
+    MANIFEST_QUEUE="$(php -r 'require "/var/www/html/vendor/autoload.php"; $m = require "/var/www/html/config/app_manifest.php"; echo !empty($m["workers"]["queue"]) ? "true" : "false";')"
+    MANIFEST_SCHEDULER="$(php -r 'require "/var/www/html/vendor/autoload.php"; $m = require "/var/www/html/config/app_manifest.php"; echo !empty($m["workers"]["scheduler"]) ? "true" : "false";')"
 fi
 
 export SUPERVISOR_AUTOSTART_QUEUE="${ENABLE_QUEUE_WORKER:-$MANIFEST_QUEUE}"
 export SUPERVISOR_AUTOSTART_SCHEDULER="${ENABLE_SCHEDULER:-$MANIFEST_SCHEDULER}"
+envsubst '${SUPERVISOR_AUTOSTART_QUEUE} ${SUPERVISOR_AUTOSTART_SCHEDULER}' < /etc/supervisord.conf.template > /etc/supervisord.conf
 
 su -s /bin/sh www-data -c "php artisan package:discover --ansi || true"
 su -s /bin/sh www-data -c "php artisan migrate --force"

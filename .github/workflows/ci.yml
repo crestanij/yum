@@ -98,6 +98,57 @@ jobs:
             type=semver,pattern={{version}}
             type=sha,prefix=sha-
 
+      - name: Build native smoke image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: smoke:local
+          build-args: |
+            APP_BUILD_SHA=${{ github.sha }}
+            APP_BUILD_DATE=${{ github.event.head_commit.timestamp }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Container runtime smoke test (/up and /login on custom PORT)
+        run: |
+          set -eu
+          APP_KEY="base64:$(openssl rand -base64 32)"
+          docker run -d --name chassis-smoke \
+            -e PORT=8085 \
+            -e APP_KEY="$APP_KEY" \
+            -e APP_ENV=production \
+            -e APP_DEBUG=false \
+            -p 18085:8085 \
+            smoke:local
+          trap 'docker rm -f chassis-smoke >/dev/null 2>&1 || true' EXIT
+
+          up_ok=false
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18085/up >/dev/null 2>&1; then
+              up_ok=true
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$up_ok" != "true" ]; then
+            echo "::error::Smoke container failed /up healthcheck!"
+            docker logs chassis-smoke || true
+            exit 1
+          fi
+
+          login_status="$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:18085/login)"
+          if [ "$login_status" != "200" ]; then
+            echo "::error::Smoke container /login returned HTTP $login_status (expected 200)!"
+            docker logs chassis-smoke || true
+            exit 1
+          fi
+
+          echo "Smoke test passed: /up=200, /login=$login_status"
+
       - name: Build and push multi-arch image
         uses: docker/build-push-action@v6
         with:

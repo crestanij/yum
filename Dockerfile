@@ -47,7 +47,7 @@ COPY --from=asset_builder /app/resources/js/actions ./resources/js/actions
 COPY --from=asset_builder /app/resources/js/routes ./resources/js/routes
 
 COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY docker/supervisord.conf /etc/supervisord.conf
+COPY docker/supervisord.conf /etc/supervisord.conf.template
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-app.ini
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh \

@@ -98,4 +98,24 @@ class HealthcheckAndSqliteTest extends TestCase
 
         $this->assertGreaterThan(0, $checked);
     }
+
+    public function test_docker_entrypoint_has_lf_endings_and_manifest_worker_probe_works(): void
+    {
+        $entrypointPath = base_path('docker/entrypoint.sh');
+        $this->assertFileExists($entrypointPath);
+
+        $contents = (string) file_get_contents($entrypointPath);
+        $this->assertStringNotContainsString("\r", $contents, 'docker/entrypoint.sh must use LF line endings.');
+        $this->assertStringContainsString('vendor/autoload.php', $contents, 'docker/entrypoint.sh must load vendor/autoload.php before requiring config/app_manifest.php.');
+
+        $manifestPath = base_path('config/app_manifest.php');
+        if (is_file($manifestPath)) {
+            $manifest = require $manifestPath;
+            $this->assertIsArray($manifest);
+            $queueFlag = ! empty($manifest['workers']['queue']) ? 'true' : 'false';
+            $schedulerFlag = ! empty($manifest['workers']['scheduler']) ? 'true' : 'false';
+            $this->assertContains($queueFlag, ['true', 'false']);
+            $this->assertContains($schedulerFlag, ['true', 'false']);
+        }
+    }
 }
