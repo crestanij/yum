@@ -32,11 +32,11 @@ RUN apk add --no-cache \
     libzip-dev \
     icu-dev \
     oniguruma-dev \
-    libjpeg-turbo-dev \
     libpng-dev \
-    libwebp-dev \
+    libjpeg-turbo-dev \
     freetype-dev \
-    && docker-php-ext-configure gd --with-jpeg --with-webp --with-freetype \
+    libwebp-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j$(nproc) pdo_sqlite intl mbstring zip pcntl gd exif \
     && rm -rf /var/cache/apk/*
 
@@ -51,20 +51,20 @@ COPY docker/supervisord.conf /etc/supervisord.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/99-app.ini
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh \
-    && mkdir -p /data /var/log/supervisor /run/nginx \
+    && mkdir -p /data /data/backups /var/log/supervisor /run/nginx \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /data
 
 ARG APP_BUILD_SHA=""
 ARG APP_BUILD_DATE=""
 
 ENV PORT=8080 \
-    APP_NAME="Yum" \
     APP_ENV=production \
     APP_DEBUG=false \
     APP_BUILD_SHA=${APP_BUILD_SHA} \
     APP_BUILD_DATE=${APP_BUILD_DATE} \
     DB_CONNECTION=sqlite \
     DB_DATABASE=/data/database.sqlite \
+    QUEUE_CONNECTION=database \
     SESSION_DRIVER=database \
     SESSION_LIFETIME=43200 \
     SESSION_EXPIRE_ON_CLOSE=false

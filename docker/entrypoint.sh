@@ -6,13 +6,24 @@ envsubst '${PORT}' < /etc/nginx/templates/default.conf.template > /etc/nginx/htt
 
 DB_PATH="${DB_DATABASE:-/data/database.sqlite}"
 DB_DIR="$(dirname "$DB_PATH")"
-mkdir -p "$DB_DIR" /var/www/html/storage/framework/cache /var/www/html/storage/framework/sessions /var/www/html/storage/framework/views /var/www/html/storage/logs /var/www/html/storage/app/private
+mkdir -p "$DB_DIR" "$DB_DIR/backups" /var/www/html/storage/framework/cache /var/www/html/storage/framework/sessions /var/www/html/storage/framework/views /var/www/html/storage/logs
 
 if [ ! -f "$DB_PATH" ]; then
     touch "$DB_PATH"
 fi
 
 chown -R www-data:www-data "$DB_DIR" /var/www/html/storage /var/www/html/bootstrap/cache
+
+# Resolve dynamic Supervisor worker flags from config/app_manifest.php unless overridden by env
+MANIFEST_QUEUE="false"
+MANIFEST_SCHEDULER="false"
+if [ -f /var/www/html/config/app_manifest.php ]; then
+    MANIFEST_QUEUE="$(php -r '$m = @require "/var/www/html/config/app_manifest.php"; echo !empty($m["workers"]["queue"]) ? "true" : "false";')"
+    MANIFEST_SCHEDULER="$(php -r '$m = @require "/var/www/html/config/app_manifest.php"; echo !empty($m["workers"]["scheduler"]) ? "true" : "false";')"
+fi
+
+export SUPERVISOR_AUTOSTART_QUEUE="${ENABLE_QUEUE_WORKER:-$MANIFEST_QUEUE}"
+export SUPERVISOR_AUTOSTART_SCHEDULER="${ENABLE_SCHEDULER:-$MANIFEST_SCHEDULER}"
 
 su -s /bin/sh www-data -c "php artisan package:discover --ansi || true"
 su -s /bin/sh www-data -c "php artisan migrate --force"

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
-* @see \App\Http\Controllers\Auth\RegisterController::store
- * @see app/Http/Controllers/Auth/RegisterController.php:32
+* @see \App\Core\Http\Controllers\Auth\RegisteredUserController::store
+ * @see app/Core/Http/Controllers/Auth/RegisteredUserController.php:26
  * @route '/register'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -15,8 +15,8 @@ store.definition = {
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\Auth\RegisterController::store
- * @see app/Http/Controllers/Auth/RegisterController.php:32
+* @see \App\Core\Http\Controllers\Auth\RegisteredUserController::store
+ * @see app/Core/Http/Controllers/Auth/RegisteredUserController.php:26
  * @route '/register'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ store.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\Auth\RegisterController::store
- * @see app/Http/Controllers/Auth/RegisterController.php:32
+* @see \App\Core\Http\Controllers\Auth\RegisteredUserController::store
+ * @see app/Core/Http/Controllers/Auth/RegisteredUserController.php:26
  * @route '/register'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -34,8 +34,8 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 })
 
     /**
-* @see \App\Http\Controllers\Auth\RegisterController::store
- * @see app/Http/Controllers/Auth/RegisterController.php:32
+* @see \App\Core\Http\Controllers\Auth\RegisteredUserController::store
+ * @see app/Core/Http/Controllers/Auth/RegisteredUserController.php:26
  * @route '/register'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -44,8 +44,8 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     })
 
             /**
-* @see \App\Http\Controllers\Auth\RegisterController::store
- * @see app/Http/Controllers/Auth/RegisterController.php:32
+* @see \App\Core\Http\Controllers\Auth\RegisteredUserController::store
+ * @see app/Core/Http/Controllers/Auth/RegisteredUserController.php:26
  * @route '/register'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

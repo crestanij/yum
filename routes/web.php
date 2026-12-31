@@ -1,12 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminAboutController;
-use App\Http\Controllers\Admin\AdminLoginLogController;
 use App\Http\Controllers\Admin\AdminSettingsController;
-use App\Http\Controllers\Admin\AdminUserController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\ProfileController;
-use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\RecipeController;
@@ -22,18 +16,8 @@ Route::get('/s/{token}/media/{path}', [MediaController::class, 'shared'])
     ->where('path', '.*')
     ->name('shared.media');
 
-// Guest authentication routes
-Route::middleware('guest')->group(function (): void {
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
-    Route::get('/register', [RegisterController::class, 'create'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
-});
-
 // Authenticated shared family cookbook routes
 Route::middleware('auth')->group(function (): void {
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
-
     // Media serving for private recipe photos
     Route::get('/media/{path}', [MediaController::class, 'show'])
         ->where('path', '.*')
@@ -74,25 +58,9 @@ Route::middleware('auth')->group(function (): void {
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
     Route::delete('/tags/{tag}', [CategoryController::class, 'destroyTag'])->name('tags.destroy');
 
-    // User Profile & Preferences
-    Route::get('/settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/settings/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::put('/settings/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
-
-    // Admin Tooling
+    // App-specific Admin Tooling (AI Vision)
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function (): void {
-        Route::get('/', fn () => redirect()->route('admin.users.index'))->name('index');
-        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
-        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
-        Route::patch('/users/{user}/admin', [AdminUserController::class, 'toggleAdmin'])->name('users.toggle-admin');
-        Route::put('/users/{user}/password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
-        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
-
-        Route::get('/login-logs', [AdminLoginLogController::class, 'index'])->name('login-logs.index');
-
         Route::get('/settings', [AdminSettingsController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [AdminSettingsController::class, 'update'])->name('settings.update');
-
-        Route::get('/about', [AdminAboutController::class, 'show'])->name('about');
     });
 });

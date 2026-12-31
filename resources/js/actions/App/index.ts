@@ -1,6 +1,8 @@
+import Core from './Core'
 import Http from './Http'
 const App = {
-    Http: Object.assign(Http, Http),
+    Core: Object.assign(Core, Core),
+Http: Object.assign(Http, Http),
 }
 
 export default App

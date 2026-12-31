@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
 export const edit = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -15,8 +15,8 @@ edit.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
 edit.url = (options?: RouteQueryOptions) => {
@@ -24,8 +24,8 @@ edit.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
 edit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -33,8 +33,8 @@ edit.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
 edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -43,8 +43,8 @@ edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
     const editForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -53,8 +53,8 @@ edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
         editForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -62,8 +62,8 @@ edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
-* @see \App\Http\Controllers\Auth\ProfileController::edit
- * @see app/Http/Controllers/Auth/ProfileController.php:20
+* @see \App\Core\Http\Controllers\Settings\ProfileController::edit
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:17
  * @route '/settings/profile'
  */
         editForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -78,8 +78,8 @@ edit.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     edit.form = editForm
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::update
- * @see app/Http/Controllers/Auth/ProfileController.php:32
+* @see \App\Core\Http\Controllers\Settings\ProfileController::update
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:32
  * @route '/settings/profile'
  */
 export const update = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -93,8 +93,8 @@ update.definition = {
 } satisfies RouteDefinition<["patch"]>
 
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::update
- * @see app/Http/Controllers/Auth/ProfileController.php:32
+* @see \App\Core\Http\Controllers\Settings\ProfileController::update
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:32
  * @route '/settings/profile'
  */
 update.url = (options?: RouteQueryOptions) => {
@@ -102,8 +102,8 @@ update.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::update
- * @see app/Http/Controllers/Auth/ProfileController.php:32
+* @see \App\Core\Http\Controllers\Settings\ProfileController::update
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:32
  * @route '/settings/profile'
  */
 update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -112,8 +112,8 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
 })
 
     /**
-* @see \App\Http\Controllers\Auth\ProfileController::update
- * @see app/Http/Controllers/Auth/ProfileController.php:32
+* @see \App\Core\Http\Controllers\Settings\ProfileController::update
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:32
  * @route '/settings/profile'
  */
     const updateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -127,8 +127,8 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     })
 
             /**
-* @see \App\Http\Controllers\Auth\ProfileController::update
- * @see app/Http/Controllers/Auth/ProfileController.php:32
+* @see \App\Core\Http\Controllers\Settings\ProfileController::update
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:32
  * @route '/settings/profile'
  */
         updateForm.patch = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -143,8 +143,8 @@ update.patch = (options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     
     update.form = updateForm
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::password
- * @see app/Http/Controllers/Auth/ProfileController.php:48
+* @see \App\Core\Http\Controllers\Settings\ProfileController::password
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:52
  * @route '/settings/password'
  */
 export const password = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -158,8 +158,8 @@ password.definition = {
 } satisfies RouteDefinition<["put"]>
 
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::password
- * @see app/Http/Controllers/Auth/ProfileController.php:48
+* @see \App\Core\Http\Controllers\Settings\ProfileController::password
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:52
  * @route '/settings/password'
  */
 password.url = (options?: RouteQueryOptions) => {
@@ -167,8 +167,8 @@ password.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\Auth\ProfileController::password
- * @see app/Http/Controllers/Auth/ProfileController.php:48
+* @see \App\Core\Http\Controllers\Settings\ProfileController::password
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:52
  * @route '/settings/password'
  */
 password.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -177,8 +177,8 @@ password.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
 })
 
     /**
-* @see \App\Http\Controllers\Auth\ProfileController::password
- * @see app/Http/Controllers/Auth/ProfileController.php:48
+* @see \App\Core\Http\Controllers\Settings\ProfileController::password
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:52
  * @route '/settings/password'
  */
     const passwordForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -192,8 +192,8 @@ password.put = (options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     })
 
             /**
-* @see \App\Http\Controllers\Auth\ProfileController::password
- * @see app/Http/Controllers/Auth/ProfileController.php:48
+* @see \App\Core\Http\Controllers\Settings\ProfileController::password
+ * @see app/Core/Http/Controllers/Settings/ProfileController.php:52
  * @route '/settings/password'
  */
         passwordForm.put = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

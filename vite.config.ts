@@ -26,6 +26,7 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
+            '@core': path.resolve(__dirname, 'resources/js/core'),
             '@': path.resolve(__dirname, 'resources/js'),
             '@actions': path.resolve(__dirname, 'resources/js/actions'),
             '@routes': path.resolve(__dirname, 'resources/js/routes'),

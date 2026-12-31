@@ -60,4 +60,9 @@ return [
         ],
     ],
 
+
+    'backups' => [
+        'path' => env('BACKUP_DIR'),
+    ],
+
 ];

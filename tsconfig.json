@@ -16,6 +16,7 @@
         "noUnusedParameters": false,
         "noFallthroughCasesInSwitch": true,
         "paths": {
+      "@core/*": ["./resources/js/core/*"],
             "@/*": ["./resources/js/*"],
             "@actions/*": ["./resources/js/actions/*"],
             "@routes": ["./resources/js/routes/index.ts"],

@@ -5,6 +5,7 @@ vendor
 public/build
 database/*.sqlite*
 storage/logs/*
+storage/backups/*
 .env
 .env.*
 !.env.example

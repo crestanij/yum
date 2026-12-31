@@ -1,55 +1,57 @@
-const CACHE_NAME = 'yum-shell-v1';
-const PRECACHE_URLS = ['/offline.html', '/manifest.webmanifest', '/icons/icon-192.png'];
+const CACHE_NAME = 'fleet-chassis-shell-v1';
+const PRECACHE_URLS = ['/offline.html', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
-    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)));
-    self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
+  );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-    event.waitUntil(
-        caches
-            .keys()
-            .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))),
-    );
-    self.clients.claim();
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+  );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-    const { request } = event;
-    if (request.method !== 'GET') return;
+  const { request } = event;
+  if (request.method !== 'GET') return;
 
-    const url = new URL(request.url);
-    if (url.origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (
+    url.pathname === '/up' ||
+    url.pathname === '/login' ||
+    url.pathname === '/logout' ||
+    url.pathname.startsWith('/admin/backups/') ||
+    url.pathname.endsWith('/poll') ||
+    request.headers.get('X-Inertia')
+  ) {
+    return;
+  }
 
-    if (
-        url.pathname === '/up' ||
-        url.pathname === '/login' ||
-        url.pathname === '/logout' ||
-        url.pathname.endsWith('/poll') ||
-        request.headers.get('X-Inertia')
-    ) {
-        return;
-    }
+  if (url.pathname.startsWith('/build/assets/') || url.pathname.startsWith('/icons/')) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((res) => {
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+            }
+            return res;
+          })
+      )
+    );
+    return;
+  }
 
-    if (url.pathname.startsWith('/build/assets/') || url.pathname.startsWith('/icons/')) {
-        event.respondWith(
-            caches.match(request).then(
-                (cached) =>
-                    cached ||
-                    fetch(request).then((res) => {
-                        if (res.ok) {
-                            const copy = res.clone();
-                            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-                        }
-                        return res;
-                    }),
-            ),
-        );
-        return;
-    }
-
-    if (request.mode === 'navigate') {
-        event.respondWith(fetch(request).catch(() => caches.match('/offline.html')));
-    }
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).catch(() => caches.match('/offline.html')));
+  }
 });

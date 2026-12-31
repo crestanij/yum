@@ -5,7 +5,7 @@ import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
-import { initializeTheme } from './composables/useAppearance';
+import { initializeTheme } from '@core/composables/useAppearance';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Yum';
 
