@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Core;
 
+use App\Core\Support\Timezone;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -115,5 +116,17 @@ class AdminHubAndCliTest extends TestCase
         ])->assertSuccessful();
         $this->artisan('user:admin', ['email' => 'cli@example.com', '--revoke' => true])->assertSuccessful();
         $this->artisan('user:delete', ['email' => 'cli@example.com', '--force' => true])->assertSuccessful();
+    }
+
+    public function test_admin_timezone_defaults_to_auckland_and_validates_overrides(): void
+    {
+        config(['chassis.admin_timezone' => 'Pacific/Auckland']);
+        $this->assertSame('Pacific/Auckland', Timezone::admin());
+
+        config(['chassis.admin_timezone' => 'Australia/Sydney']);
+        $this->assertSame('Australia/Sydney', Timezone::admin());
+
+        config(['chassis.admin_timezone' => 'Invalid/Timezone']);
+        $this->assertSame('Pacific/Auckland', Timezone::admin());
     }
 }

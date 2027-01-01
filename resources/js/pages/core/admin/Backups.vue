@@ -2,8 +2,9 @@
 import AdminLayout from '@core/layouts/AdminLayout.vue';
 import AppLayout from '@core/layouts/AppLayout.vue';
 import { formatBytes, formatDateTime } from '@core/lib/icons';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { AlertTriangle, Archive, Database, Download, FileJson, HardDrive, Plus, Upload } from '@lucide/vue';
+import { computed } from 'vue';
 
 defineProps<{
     backups: Array<{
@@ -30,6 +31,9 @@ defineProps<{
     }>;
     tableCounts: Record<string, number>;
 }>();
+
+const page = usePage<any>();
+const adminTimezone = computed<string>(() => page.props.app?.adminTimezone ?? 'Pacific/Auckland');
 
 const restoreForm = useForm({
     backup_file: null as File | null,
@@ -200,7 +204,7 @@ function submitRestore() {
                         <div class="min-w-0">
                             <p class="truncate font-mono text-xs font-medium">{{ item.filename }}</p>
                             <p class="text-[11px] text-muted-foreground">
-                                {{ formatDateTime(item.created_at) }} · {{ formatBytes(item.size_bytes) }} · {{ item.kind }}
+                                {{ formatDateTime(item.created_at, adminTimezone) }} · {{ formatBytes(item.size_bytes) }} · {{ item.kind }}
                             </p>
                         </div>
                         <a

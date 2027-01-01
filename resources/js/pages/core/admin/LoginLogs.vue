@@ -2,9 +2,9 @@
 import AdminLayout from '@core/layouts/AdminLayout.vue';
 import AppLayout from '@core/layouts/AppLayout.vue';
 import { formatDateTime } from '@core/lib/icons';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, usePage } from '@inertiajs/vue3';
 import { Trash2 } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = defineProps<{
     logs: {
@@ -30,6 +30,8 @@ const props = defineProps<{
     };
 }>();
 
+const page = usePage<any>();
+const adminTimezone = computed<string>(() => page.props.app?.adminTimezone ?? 'Pacific/Auckland');
 const statusFilter = ref(props.filters.status);
 const search = ref(props.filters.search);
 
@@ -106,7 +108,7 @@ function clearLogs() {
                 <table class="w-full text-left text-xs">
                     <thead class="border-b border-border bg-muted/50 text-muted-foreground">
                         <tr>
-                            <th class="px-3 py-2.5 font-medium">Time</th>
+                            <th class="px-3 py-2.5 font-medium">Time ({{ adminTimezone }})</th>
                             <th class="px-3 py-2.5 font-medium">Email</th>
                             <th class="px-3 py-2.5 font-medium">Status</th>
                             <th class="px-3 py-2.5 font-medium">Method</th>
@@ -115,7 +117,7 @@ function clearLogs() {
                     </thead>
                     <tbody class="divide-y divide-border">
                         <tr v-for="log in logs.data" :key="log.id">
-                            <td class="whitespace-nowrap px-3 py-2.5 text-muted-foreground">{{ formatDateTime(log.created_at) }}</td>
+                            <td class="whitespace-nowrap px-3 py-2.5 text-muted-foreground">{{ formatDateTime(log.created_at, adminTimezone) }}</td>
                             <td class="px-3 py-2.5 font-medium">{{ log.email }}</td>
                             <td class="px-3 py-2.5">
                                 <span

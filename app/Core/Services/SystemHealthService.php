@@ -2,6 +2,7 @@
 
 namespace App\Core\Services;
 
+use Carbon\Carbon;
 use Illuminate\Database\SQLiteConnection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -121,13 +122,20 @@ class SystemHealthService
                 $displayName = is_array($payload) ? (string) ($payload['displayName'] ?? 'Job') : 'Job';
                 $exceptionFirstLine = strtok((string) $row->exception, "\n") ?: 'Failed';
 
+                $failedAt = (string) $row->failed_at;
+                try {
+                    $failedAt = Carbon::parse($failedAt, (string) config('app.timezone', 'UTC'))->utc()->toIso8601String();
+                } catch (\Throwable) {
+                    // Keep raw value if parsing fails
+                }
+
                 return [
                     'id' => $row->id,
                     'uuid' => $row->uuid,
                     'queue' => $row->queue,
                     'job' => $displayName,
                     'error' => mb_substr($exceptionFirstLine, 0, 240),
-                    'failed_at' => (string) $row->failed_at,
+                    'failed_at' => $failedAt,
                 ];
             })
             ->all();

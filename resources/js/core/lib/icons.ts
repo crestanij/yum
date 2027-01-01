@@ -131,9 +131,20 @@ export function formatBytes(bytes: number | null | undefined): string {
     return `${val >= 10 || i === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[i]}`;
 }
 
-export function formatDateTime(iso: string | null | undefined): string {
+export function formatDateTime(iso: string | null | undefined, timeZone?: string): string {
     if (!iso) return '—';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleString();
+    if (!timeZone) {
+        return d.toLocaleString();
+    }
+    try {
+        return new Intl.DateTimeFormat(undefined, {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone,
+        }).format(d);
+    } catch {
+        return d.toLocaleString();
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Core\Http\Middleware;
 
 use App\Core\ChassisVersion;
 use App\Core\Services\UserManagementService;
+use App\Core\Support\Timezone;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -37,6 +38,7 @@ class HandleInertiaRequests extends Middleware
                 'buildSha' => config('app.build_sha', ''),
                 'buildDate' => config('app.build_date', ''),
                 'cfAccessEnabled' => (bool) config('services.cloudflare_access.enabled'),
+                'adminTimezone' => Timezone::admin(),
             ],
             'manifest' => [
                 'navigation' => [

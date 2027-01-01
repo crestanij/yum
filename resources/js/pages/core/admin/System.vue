@@ -2,8 +2,9 @@
 import AdminLayout from '@core/layouts/AdminLayout.vue';
 import AppLayout from '@core/layouts/AppLayout.vue';
 import { formatDateTime } from '@core/lib/icons';
-import { Head, router } from '@inertiajs/vue3';
+import { Head, router, usePage } from '@inertiajs/vue3';
 import { AlertCircle, CheckCircle2, RotateCcw, Trash2 } from '@lucide/vue';
+import { computed } from 'vue';
 
 defineProps<{
     diagnostics: {
@@ -25,6 +26,9 @@ defineProps<{
         failed_at: string;
     }>;
 }>();
+
+const page = usePage<any>();
+const adminTimezone = computed<string>(() => page.props.app?.adminTimezone ?? 'Pacific/Auckland');
 
 function retryJob(id: number) {
     router.post(`/admin/system/failed-jobs/${id}/retry`, {}, { preserveScroll: true });
@@ -115,7 +119,7 @@ function flushAll() {
                         <div class="min-w-0 space-y-0.5">
                             <p class="text-sm font-medium">{{ job.job }} <span class="text-xs text-muted-foreground">({{ job.queue }})</span></p>
                             <p class="truncate font-mono text-xs text-destructive">{{ job.error }}</p>
-                            <p class="text-[11px] text-muted-foreground">{{ formatDateTime(job.failed_at) }}</p>
+                            <p class="text-[11px] text-muted-foreground">{{ formatDateTime(job.failed_at, adminTimezone) }}</p>
                         </div>
                         <button
                             type="button"

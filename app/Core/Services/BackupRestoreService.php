@@ -64,7 +64,7 @@ class BackupRestoreService
             $items[] = [
                 'filename' => $file->getFilename(),
                 'size_bytes' => $file->getSize(),
-                'created_at' => date('c', $file->getMTime()),
+                'created_at' => gmdate('Y-m-d\TH:i:s\Z', $file->getMTime()),
                 'kind' => str_contains($file->getFilename(), '-pre-restore-') ? 'pre-restore' : 'snapshot',
             ];
         }

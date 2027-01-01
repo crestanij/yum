@@ -26,6 +26,7 @@ RUN apk add --no-cache \
     supervisor \
     curl \
     gettext \
+    tzdata \
     sqlite \
     sqlite-libs \
     sqlite-dev \
@@ -58,6 +59,8 @@ ARG APP_BUILD_SHA=""
 ARG APP_BUILD_DATE=""
 
 ENV PORT=8080 \
+    TZ=Pacific/Auckland \
+    APP_TIMEZONE=UTC \
     APP_ENV=production \
     APP_DEBUG=false \
     APP_BUILD_SHA=${APP_BUILD_SHA} \

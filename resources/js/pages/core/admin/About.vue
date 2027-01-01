@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import AdminLayout from '@core/layouts/AdminLayout.vue';
 import AppLayout from '@core/layouts/AppLayout.vue';
+import { formatDateTime } from '@core/lib/icons';
 import { Head } from '@inertiajs/vue3';
 
 defineProps<{
@@ -12,6 +13,7 @@ defineProps<{
         build_sha: string;
         build_date: string;
         environment: string;
+        admin_timezone: string;
         registration_mode: string;
         cf_access_enabled: boolean;
         healthcheck_path: string;
@@ -40,7 +42,7 @@ defineProps<{
                             <dd class="font-mono font-semibold">v{{ about.app_version }}</dd>
                         </div>
                         <div class="flex justify-between py-2">
-                            <dt class="text-muted-foreground">Golden Chassis</dt>
+                            <dt class="text-muted-foreground">Chassis</dt>
                             <dd class="font-mono font-semibold">v{{ about.chassis_version }}</dd>
                         </div>
                         <div class="flex justify-between py-2">
@@ -49,7 +51,7 @@ defineProps<{
                         </div>
                         <div class="flex justify-between py-2">
                             <dt class="text-muted-foreground">Build Date</dt>
-                            <dd class="text-xs">{{ about.build_date || '—' }}</dd>
+                            <dd class="text-xs">{{ about.build_date ? formatDateTime(about.build_date, about.admin_timezone) : '—' }}</dd>
                         </div>
                     </dl>
                 </section>
@@ -62,12 +64,20 @@ defineProps<{
                             <dd class="capitalize">{{ about.environment }}</dd>
                         </div>
                         <div class="flex justify-between py-2">
-                            <dt class="text-muted-foreground">PHP / Laravel</dt>
-                            <dd class="font-mono text-xs">{{ about.php_version }} / {{ about.laravel_version }}</dd>
+                            <dt class="text-muted-foreground">PHP</dt>
+                            <dd class="font-mono text-xs">{{ about.php_version }}</dd>
+                        </div>
+                        <div class="flex justify-between py-2">
+                            <dt class="text-muted-foreground">Laravel</dt>
+                            <dd class="font-mono text-xs">{{ about.laravel_version }}</dd>
                         </div>
                         <div class="flex justify-between py-2">
                             <dt class="text-muted-foreground">SQLite</dt>
                             <dd class="font-mono text-xs">{{ about.sqlite_version }}</dd>
+                        </div>
+                        <div class="flex justify-between py-2">
+                            <dt class="text-muted-foreground">Admin Timezone</dt>
+                            <dd class="font-mono text-xs">{{ about.admin_timezone }}</dd>
                         </div>
                         <div class="flex justify-between py-2">
                             <dt class="text-muted-foreground">Auth Mode</dt>

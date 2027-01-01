@@ -217,7 +217,7 @@ index.query = (options?: RouteQueryOptions): RouteDefinition<'query'> => ({
     index.form = indexForm
 /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
 export const about = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -232,7 +232,7 @@ about.definition = {
 
 /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
 about.url = (options?: RouteQueryOptions) => {
@@ -241,7 +241,7 @@ about.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
 about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -250,7 +250,7 @@ about.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
 about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -260,7 +260,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
     const aboutForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -270,7 +270,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
         aboutForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -279,7 +279,7 @@ about.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Core\Http\Controllers\Admin\AboutController::about
- * @see app/Core/Http/Controllers/Admin/AboutController.php:15
+ * @see app/Core/Http/Controllers/Admin/AboutController.php:16
  * @route '/admin/about'
  */
         aboutForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

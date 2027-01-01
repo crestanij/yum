@@ -28,6 +28,7 @@ const props = defineProps<{
 
 const page = usePage<any>();
 const currentUserId = computed<number | null>(() => page.props.auth?.user?.id ?? null);
+const adminTimezone = computed<string>(() => page.props.app?.adminTimezone ?? 'Pacific/Auckland');
 const searchQuery = ref('');
 const copiedField = ref<string | null>(null);
 
@@ -234,7 +235,7 @@ function confirmDelete() {
                         </div>
                         <p class="truncate text-xs text-muted-foreground">{{ user.email }}</p>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-                            <span>Joined {{ formatDateTime(user.created_at) }}</span>
+                            <span>Joined {{ formatDateTime(user.created_at, adminTimezone) }}</span>
                             <span v-for="item in user.owned_counts" :key="item.label">
                                 {{ item.count }} {{ item.label }}
                             </span>
